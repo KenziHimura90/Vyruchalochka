@@ -81,7 +81,7 @@ fun LevelScreen() {
     val gm = sqrt((g.first * g.first + g.second * g.second + g.third * g.third).toDouble()).coerceAtLeast(0.1)
     fun incDeg(v: Float) = Math.toDegrees(asin((v / gm).coerceIn(-1.0, 1.0)))
     val names = listOf("Лежит", "Стоит", "Ребро")
-    val title = listOf("Телефон лежит: плоскость к горизонту", "Телефон стоит: отклонение от отвеса", "Телефон на ребре: линия к горизонту")
+    val title = listOf("Телефон лежит: плоскость к горизонту", "Телефон стоит: отвес. Круг — общий наклон, нижняя трубка — вбок, правая — вперёд и назад", "Телефон на ребре: линия к горизонту")
 
     Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text("Уровень v0.3", style = MaterialTheme.typography.titleLarge)
@@ -122,7 +122,7 @@ fun LevelScreen() {
                 val bx = (c.x + a * (half / 10f)).coerceIn(c.x - half + 32f, c.x + half - 32f)
                 drawCircle(col, 30f, Offset(bx, c.y))
             } else {
-                val rad = size.minDimension / 2.2f
+                val rad = size.minDimension / (if (mode == 1) 3.4f else 2.2f)
                 drawCircle(pal.line, rad, c, style = Stroke(4f))
                 drawCircle(pal.line.copy(alpha = 0.5f), rad / 6f, c, style = Stroke(2f))
                 drawLine(pal.line.copy(alpha = 0.5f), Offset(c.x - rad, c.y), Offset(c.x + rad, c.y), 2f)
@@ -131,6 +131,20 @@ fun LevelScreen() {
                 val bx = (c.x + a * k).coerceIn(c.x - rad, c.x + rad)
                 val by = (c.y - b * k).coerceIn(c.y - rad, c.y + rad)
                 drawCircle(col, 30f, Offset(bx, by))
+                if (mode == 1) {
+                    val m = size.minDimension
+                    val tl = m / 2.6f
+                    val ty = c.y + rad + 0.09f * m
+                    val vx = c.x + rad + 0.09f * m
+                    drawRoundRect(pal.line, Offset(c.x - tl, ty - 24f), Size(tl * 2, 48f), CornerRadius(24f, 24f), style = Stroke(4f))
+                    drawLine(pal.line, Offset(c.x, ty - 34f), Offset(c.x, ty + 34f), 3f)
+                    val tbx = (c.x + a * (tl / 10f)).coerceIn(c.x - tl + 28f, c.x + tl - 28f)
+                    drawCircle(col, 20f, Offset(tbx, ty))
+                    drawRoundRect(pal.line, Offset(vx - 24f, c.y - tl), Size(48f, tl * 2), CornerRadius(24f, 24f), style = Stroke(4f))
+                    drawLine(pal.line, Offset(vx - 34f, c.y), Offset(vx + 34f, c.y), 3f)
+                    val vby = (c.y - b * (tl / 10f)).coerceIn(c.y - tl + 28f, c.y + tl - 28f)
+                    drawCircle(col, 20f, Offset(vx, vby))
+                }
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

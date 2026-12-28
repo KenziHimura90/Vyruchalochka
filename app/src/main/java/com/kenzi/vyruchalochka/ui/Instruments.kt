@@ -230,48 +230,6 @@ fun VibroScreen() {
 }
 
 @Composable
-fun HeightScreen() {
-    val ctx = LocalContext.current
-    val g = rememberGravity()
-    val elev = g.value?.let { v ->
-        val gg = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).coerceAtLeast(0.1f)
-        Math.toDegrees(asin((v[1] / gg).coerceIn(-1f, 1f).toDouble()))
-    }
-    var a1 by remember { mutableStateOf<Double?>(null) }
-    var a2 by remember { mutableStateOf<Double?>(null) }
-    var hs by remember { mutableStateOf("1.5") }
-    var ds by remember { mutableStateOf("") }
-    val h = numD(hs)
-    val known = numD(ds)
-    val dist: Double? = when {
-        known != null && known > 0 -> known
-        h != null && a1 != null && a1!! < -0.5 -> h / tan(Math.toRadians(-a1!!))
-        else -> null
-    }
-    val height: Double? = if (h != null && dist != null && a2 != null) h + dist * tan(Math.toRadians(a2!!)) else null
-
-    Column(Modifier.fillMaxSize().padding(12.dp).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Высота и расстояние", style = MaterialTheme.typography.titleLarge)
-        Text("Угол верхней грани телефона: " + (elev?.let { "%.1f°".format(it) } ?: "—"), style = MaterialTheme.typography.titleMedium)
-        OutlinedTextField(hs, { hs = it }, label = { Text("Высота телефона над полом, м") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(ds, { ds = it }, label = { Text("Расстояние до объекта, м (если известно)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { a1 = elev }) { Text("Основание") }
-            Button(onClick = { a2 = elev }) { Text("Верх") }
-        }
-        Text("Основание: " + (a1?.let { "%.1f°".format(it) } ?: "—") + "   Верх: " + (a2?.let { "%.1f°".format(it) } ?: "—"))
-        if (dist != null) Text("Расстояние: %.2f м".format(dist), style = MaterialTheme.typography.titleMedium)
-        if (height != null) {
-            Text("Высота объекта: %.2f м".format(height), style = MaterialTheme.typography.titleMedium)
-            Button(onClick = { Journal.add(ctx, "Высота объекта", "%.2f м (расст. %.2f м)".format(height, dist ?: 0.0)) }) { Text("В журнал") }
-        }
-        Text("Держите телефон у глаз, цельтесь верхним торцом: сначала на основание объекта, нажмите «Основание», затем на верхнюю точку и нажмите «Верх». Если расстояние известно, введите его. Точность зависит от наклона и роста.",
-            style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Composable
 fun TorchScreen() {
     val ctx = LocalContext.current
     val cm = remember { ctx.getSystemService(Context.CAMERA_SERVICE) as CameraManager }

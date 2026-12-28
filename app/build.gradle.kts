@@ -10,8 +10,8 @@ android {
         applicationId = "com.kenzi.vyruchalochka"
         minSdk = 26
         targetSdk = 34
-        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 6
-        versionName = "0.6"
+        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 7
+        versionName = "0.7"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
@@ -45,5 +45,9 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.fragment:fragment-ktx:1.8.3")
     implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.camera:camera-core:1.3.4")
+    implementation("androidx.camera:camera-camera2:1.3.4")
+    implementation("androidx.camera:camera-lifecycle:1.3.4")
+    implementation("androidx.camera:camera-view:1.3.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }

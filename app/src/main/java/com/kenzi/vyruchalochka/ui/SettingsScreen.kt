@@ -27,7 +27,7 @@ fun SettingsScreen(s: UiSettings) {
     var url by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Вид · v0.6", style = MaterialTheme.typography.headlineSmall)
+        Text("Вид · v0.7", style = MaterialTheme.typography.headlineSmall)
 
         Text("Режим", style = MaterialTheme.typography.titleMedium)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

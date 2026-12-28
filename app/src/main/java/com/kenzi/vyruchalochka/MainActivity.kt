@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.fragment.app.FragmentActivity
@@ -45,7 +46,7 @@ class MainActivity : FragmentActivity() {
 @Composable
 fun App(settings: UiSettings) {
     val tabs = listOf("Уровень", "Приборы", "Ток", "Монтаж", "Журнал", "Вид")
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableStateOf(0) }
     Scaffold(
         containerColor = Color.Transparent,
         contentColor = LocalPal.current.ink,
