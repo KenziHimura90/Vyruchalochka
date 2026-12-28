@@ -27,7 +27,7 @@ fun SettingsScreen(s: UiSettings) {
     var url by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Вид · v0.7", style = MaterialTheme.typography.headlineSmall)
+        Text("Вид · v0.8", style = MaterialTheme.typography.headlineSmall)
 
         Text("Режим", style = MaterialTheme.typography.titleMedium)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -63,6 +63,10 @@ fun SettingsScreen(s: UiSettings) {
             }
         }
 
+        Row {
+            Checkbox(s.keepOn, { s.keepOn = it; s.save() })
+            Text("Не гасить экран", Modifier.padding(top = 12.dp))
+        }
         Row {
             Checkbox(s.lock, { s.lock = it; s.save() })
             Text("Защитить журнал отпечатком", Modifier.padding(top = 12.dp))

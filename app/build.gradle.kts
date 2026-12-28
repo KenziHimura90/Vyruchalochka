@@ -10,8 +10,8 @@ android {
         applicationId = "com.kenzi.vyruchalochka"
         minSdk = 26
         targetSdk = 34
-        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 7
-        versionName = "0.7"
+        versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 8
+        versionName = "0.8"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {

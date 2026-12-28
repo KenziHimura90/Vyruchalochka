@@ -61,11 +61,10 @@ fun LevelScreen() {
     val last = remember { intArrayOf(0) }
 
     DisposableEffect(Unit) {
-        view.keepScreenOn = true
         val s = LevelSensor(ctx)
         s.onGravity = { x, y, z -> if (!frozenNow) g = Triple(x, y, z) }
         s.start()
-        onDispose { s.stop(); view.keepScreenOn = false }
+        onDispose { s.stop() }
     }
 
     val mode = if (manual >= 0) manual else detectMode(g.first, g.second, g.third, last[0])

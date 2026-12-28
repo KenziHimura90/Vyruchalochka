@@ -65,8 +65,9 @@ class UiSettings(private val prefs: SharedPreferences) {
     var theme by mutableIntStateOf(prefs.getInt("theme", 0))
     var font by mutableIntStateOf(prefs.getInt("font", 0))
     var lock by mutableStateOf(prefs.getBoolean("lock", false))
+    var keepOn by mutableStateOf(prefs.getBoolean("keep", true))
     fun save() {
-        prefs.edit().putInt("mode", mode).putInt("theme", theme).putInt("font", font).putBoolean("lock", lock).apply()
+        prefs.edit().putInt("mode", mode).putInt("theme", theme).putInt("font", font).putBoolean("lock", lock).putBoolean("keep", keepOn).apply()
     }
 }
 

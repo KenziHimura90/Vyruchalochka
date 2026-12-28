@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.fragment.app.FragmentActivity
 import com.kenzi.vyruchalochka.ui.*
 
@@ -47,6 +48,11 @@ class MainActivity : FragmentActivity() {
 fun App(settings: UiSettings) {
     val tabs = listOf("Уровень", "Приборы", "Ток", "Монтаж", "Журнал", "Вид")
     var tab by rememberSaveable { mutableStateOf(0) }
+    val view = LocalView.current
+    DisposableEffect(settings.keepOn) {
+        view.keepScreenOn = settings.keepOn
+        onDispose { }
+    }
     Scaffold(
         containerColor = Color.Transparent,
         contentColor = LocalPal.current.ink,
