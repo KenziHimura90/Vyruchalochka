@@ -11,7 +11,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = (project.findProperty("vc") as String?)?.toIntOrNull() ?: 8
-        versionName = "0.8.1"
+        versionName = "0.10"
     }
     val ksPath = System.getenv("KEYSTORE_PATH")
     signingConfigs {
@@ -49,5 +49,6 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.3.4")
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("androidx.camera:camera-view:1.3.4")
+    implementation("com.google.ar:core:1.46.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 }
